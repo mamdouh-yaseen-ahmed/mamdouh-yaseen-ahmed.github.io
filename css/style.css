@@ -141,6 +141,75 @@
 :root[data-theme="midnight"] .hero { border-bottom: 1px solid var(--card-line); }
 :root[data-theme="midnight"] .theme-select { background-color: var(--surface-invert); }
 
+/* Neon: near-black surfaces, violet and cyan glow, bright accent borders. */
+:root[data-theme="neon"] {
+  color-scheme: dark;
+  --page: #05060A;
+  --body-bg: #05060A;
+  --surface: #0C0F18;
+  --surface-alt: #0A0D14;
+  --surface-invert: #10131F;
+  --surface-invert-deep: #0A0C14;
+  --on-invert: #EDF1FF;
+  --on-invert-soft: rgba(237, 241, 255, 0.86);
+  --on-invert-dim: rgba(237, 241, 255, 0.76);
+  --on-invert-ghost: rgba(237, 241, 255, 0.07);
+  --on-invert-ghost-hover: rgba(237, 241, 255, 0.14);
+  --on-invert-line: rgba(237, 241, 255, 0.16);
+  --on-invert-hair: rgba(237, 241, 255, 0.28);
+  --text: #E6EBFA;
+  --text-muted: #A5AECC;
+  --heading: #FFFFFF;
+  --accent: #A855F7;
+  --accent-ink: #CBA6FF;
+  --accent-label: #C7A6FF;
+  --on-accent: #0A0512;
+  --card-line: rgba(168, 85, 247, 0.3);
+  --focus: #22D3EE;
+  --focus-invert: #22D3EE;
+  --tile-bg: #12162A;
+  --tile-fg: #EDF1FF;
+  --header-bg: rgba(5, 6, 10, 0.86);
+  --header-shadow: 0 8px 30px -20px rgba(168, 85, 247, 0.6);
+  --hero-bg:
+    radial-gradient(58% 62% at 84% 20%, rgba(168, 85, 247, 0.3), transparent 72%),
+    radial-gradient(46% 46% at 58% 88%, rgba(34, 211, 238, 0.14), transparent 72%),
+    #05060A;
+  --hero-disc-bg: transparent;
+  --portrait-bg: #0B0A14;
+  --portrait-glow: 0 0 0 2px rgba(168, 85, 247, 0.85), 0 0 50px rgba(168, 85, 247, 0.5), 0 0 110px rgba(34, 211, 238, 0.3);
+  --card-shadow: 0 0 0 1px rgba(168, 85, 247, 0.14), 0 20px 50px -32px rgba(168, 85, 247, 0.55);
+  --panel-shadow: 0 0 0 1px rgba(34, 211, 238, 0.16), 0 30px 70px -40px rgba(168, 85, 247, 0.6);
+  --btn-radius: 10px;
+  --radius-card: 16px;
+  --radius-tile: 12px;
+  --radius-panel: 20px;
+  --radius-field: 10px;
+  --h1-weight: 700;
+  --h1-track: -0.03em;
+  --scheme: dark;
+  --swatch: #A855F7;
+}
+:root[data-theme="neon"] .theme-select { background-color: var(--surface-invert); }
+:root[data-theme="neon"] .hero-disc {
+  background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.75), rgba(34, 211, 238, 0.22) 58%, transparent 72%);
+  filter: blur(22px);
+}
+:root[data-theme="neon"] .btn-primary,
+:root[data-theme="neon"] .nav .nav-cta,
+:root[data-theme="neon"] .btn-amber {
+  background-image: linear-gradient(118deg, #A855F7, #22D3EE);
+  color: #07060D;
+  border-color: transparent;
+}
+:root[data-theme="neon"] .btn-primary:hover,
+:root[data-theme="neon"] .nav .nav-cta:hover {
+  background-image: linear-gradient(118deg, #B975FF, #4AE2F5);
+}
+:root[data-theme="neon"] .btn-ghost { border-color: rgba(168, 85, 247, 0.7); color: #EDF1FF; }
+:root[data-theme="neon"] .btn-ghost:hover { background: rgba(168, 85, 247, 0.16); color: #FFFFFF; }
+:root[data-theme="neon"] .tile { box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22) inset; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
