@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mamdouh-yaseen-ahmed.github.io/sitemap.xml
