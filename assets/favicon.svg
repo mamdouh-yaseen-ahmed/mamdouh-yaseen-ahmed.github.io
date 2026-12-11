@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Mamdouh Yaseen Ahmed">
-  <rect width="32" height="32" rx="6" fill="#0E5C50"/>
-  <path d="M8.5 23V9.5l7.5 8 7.5-8V23" fill="none" stroke="#FBFAF7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0E3B2E"/>
+  <g fill="none" stroke="#F7F0DF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 44V27l7.5 10L30 27v17"/>
+    <path d="M38.5 27l7 8.5 7-8.5"/>
+    <path d="M45.5 35.5V44"/>
+  </g>
 </svg>
