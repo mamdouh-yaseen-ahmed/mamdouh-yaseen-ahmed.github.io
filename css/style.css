@@ -146,10 +146,34 @@ strong { font-weight: 600; }
 }
 .nav a:hover { color: var(--accent); }
 
+/* ---------- cover band ---------- */
+
+.cover {
+  position: relative;
+  height: clamp(72px, 9vw, 118px);
+  margin-bottom: clamp(1.5rem, 3vw, 2.2rem);
+  border-bottom: 1px solid var(--rule);
+  background-image:
+    repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 62px),
+    repeating-linear-gradient(90deg, var(--rule-soft) 0 1px, transparent 1px 96px);
+  background-repeat: repeat-x;
+  background-size: 100% 42%, 100% 70%;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  left: 34%;
+  bottom: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
 /* ---------- hero ---------- */
 
 .hero {
-  padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(1.1rem, 2.4vw, 2rem) clamp(2.5rem, 6vw, 4.5rem);
 }
 
 .eyebrow {
@@ -169,6 +193,34 @@ h1 {
   font-weight: 300;
   margin: 0 0 clamp(1.8rem, 4vw, 3rem);
 }
+
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 26vw, 360px);
+  gap: clamp(1.4rem, 3.2vw, 2.8rem);
+  align-items: start;
+}
+.hero-name { min-width: 0; }
+.hero-top h1 { margin-bottom: clamp(1.1rem, 2.4vw, 1.8rem); }
+
+.portrait {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: #EFEBE2;
+}
+.portrait picture { display: contents; }
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+  display: block;
+}
+
 
 .hero-grid {
   display: grid;
@@ -445,13 +497,32 @@ details.role summary:hover .role-title { color: var(--accent); }
 .projects { list-style: none; }
 
 .project {
-  padding-block: 1.55rem;
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  gap: clamp(1rem, 2.4vw, 1.9rem);
+  align-items: start;
+  padding-block: 1.9rem;
   border-top: 1px solid var(--rule-soft);
 }
 .project:first-child { border-top: 0; padding-top: 0; }
 
+.project-figure {
+  margin: 0;
+  border: 1px solid var(--rule-soft);
+  border-radius: 3px;
+  background: #FAF8F3;
+  overflow: hidden;
+}
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-body { min-width: 0; }
+
 .project h3 {
-  font-size: 1.2rem;
+  font-size: 1.16rem;
   line-height: 1.32;
   margin-bottom: 0.8rem;
   font-weight: 500;
@@ -466,8 +537,8 @@ details.role summary:hover .role-title { color: var(--accent); }
 }
 .project dl > div {
   display: grid;
-  grid-template-columns: 8.2rem minmax(0, 1fr);
-  gap: 0.2rem 1.2rem;
+  grid-template-columns: 7.6rem minmax(0, 1fr);
+  gap: 0.2rem 1.1rem;
   align-items: baseline;
 }
 .project dt {
@@ -650,6 +721,8 @@ details.role summary:hover .role-title { color: var(--accent); }
   :root { --rail: 12rem; }
   .skills { grid-template-columns: minmax(0, 1fr); }
   .skill:nth-child(2) { border-top: 1px solid var(--rule-soft); padding-top: 1.35rem; }
+  .project { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .project-figure { max-width: 24rem; }
 }
 
 @media (max-width: 48rem) {
@@ -657,6 +730,9 @@ details.role summary:hover .role-title { color: var(--accent); }
   .nav { display: none; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-lead p { max-width: 46ch; }
+  .hero-top { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .portrait { width: 100%; aspect-ratio: 4 / 5; max-height: 430px; }
+  .portrait img { object-position: 50% 4%; }
   .section {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1.6rem;
@@ -697,7 +773,14 @@ details.role summary:hover .role-title { color: var(--accent); }
 
   .topbar, .skip, .footer a, .nav { display: none !important; }
 
+  .cover { height: 9mm; margin-bottom: 7pt; }
   .hero { padding-block: 0 10pt; }
+  .hero-top { grid-template-columns: minmax(0, 1fr) 30mm; gap: 8pt; }
+  .hero-top h1 { margin-bottom: 6pt; }
+  .portrait { aspect-ratio: 4 / 5; }
+  .project { grid-template-columns: 38mm minmax(0, 1fr); gap: 8pt; }
+  .project-figure { max-width: none; }
+  .project-figure img { width: 100%; }
   h1 { font-size: 22pt; margin-bottom: 9pt; letter-spacing: -0.02em; }
   .eyebrow { margin-bottom: 3pt; font-size: 6.6pt; }
   .hero-grid {

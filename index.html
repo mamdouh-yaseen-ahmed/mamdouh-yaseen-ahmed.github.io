@@ -34,8 +34,20 @@
 <main id="main">
 
   <section class="hero wrap" aria-labelledby="hero-name">
-    <p class="eyebrow reveal">Information Center · Mersal Foundation</p>
-    <h1 id="hero-name" class="reveal">Mamdouh<br>Yaseen Ahmed</h1>
+    <div class="cover" aria-hidden="true"></div>
+    <div class="hero-top">
+      <div class="hero-name">
+        <p class="eyebrow reveal">Information Center · Mersal Foundation</p>
+        <h1 id="hero-name" class="reveal">Mamdouh<br>Yaseen Ahmed</h1>
+      </div>
+      <figure class="portrait reveal">
+        <picture>
+          <source srcset="assets/portrait.webp" type="image/webp">
+          <img src="assets/portrait.jpg" width="1080" height="1350" decoding="async"
+               alt="Mamdouh Yaseen Ahmed photographed outdoors, wearing glasses and a dark shirt, arms folded.">
+        </picture>
+      </figure>
+    </div>
     <div class="hero-grid">
       <div class="hero-role reveal">
         <p class="role-line">Head of the Information Center Department</p>
@@ -296,55 +308,85 @@
       <ol class="projects">
 
         <li class="project reveal">
-          <h3>Unified data dictionary and governance framework</h3>
-          <dl>
+          <figure class="project-figure">
+            <img src="assets/projects/data-dictionary.svg" alt="Diagram: five separate terms converging into one definition card, with an owner and a source system attached beneath it." width="400" height="240" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-body">
+            <h3>Unified data dictionary and governance framework</h3>
+            <dl>
             <div><dt>The problem</dt><dd>Departments used the same terms with different definitions and counting methods, so their reports disagreed.</dd></div>
             <div><dt>What I built</dt><dd>A dictionary of terms with owners, definitions, calculation logic and classification, and a governance route for changing any of them.</dd></div>
             <div><dt>What it changed</dt><dd>Reports from different departments can be compared on one set of definitions.</dd></div>
           </dl>
+          </div>
         </li>
 
         <li class="project reveal">
-          <h3>Case data integration across a decade of records</h3>
-          <dl>
+          <figure class="project-figure">
+            <img src="assets/projects/case-data-integration.svg" alt="Diagram: separate record cards from different years linked onto one chain." width="400" height="240" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-body">
+            <h3>Case data integration across a decade of records</h3>
+            <dl>
             <div><dt>The problem</dt><dd>Years of case-stage records sat in separate files with no common structure.</dd></div>
             <div><dt>What I built</dt><dd>One linked structure for the historical records, with consistent keys and stages, able to carry reporting and analysis.</dd></div>
             <div><dt>What it changed</dt><dd>Analysis can run across the whole history instead of one year at a time.</dd></div>
           </dl>
+          </div>
         </li>
 
         <li class="project reveal">
-          <h3>Service costing model</h3>
-          <dl>
+          <figure class="project-figure">
+            <img src="assets/projects/service-costing.svg" alt="Diagram: cost components stacked into one unit cost, with a bracket marking the total." width="400" height="240" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-body">
+            <h3>Service costing model</h3>
+            <dl>
             <div><dt>The problem</dt><dd>Service cost was not structured, so comparison and planning rested on estimates.</dd></div>
             <div><dt>What I built</dt><dd>A model of cost components per service, defined once and updated from source data.</dd></div>
             <div><dt>What it changed</dt><dd>Cost can be compared, planned and reported on a stated basis.</dd></div>
           </dl>
+          </div>
         </li>
 
         <li class="project reveal">
-          <h3>Annual reporting calendar</h3>
-          <dl>
+          <figure class="project-figure">
+            <img src="assets/projects/reporting-calendar.svg" alt="Diagram: a year strip divided into months, with markers for recurring reports." width="400" height="240" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-body">
+            <h3>Annual reporting calendar</h3>
+            <dl>
             <div><dt>The problem</dt><dd>Report production was reactive, driven by whoever asked last.</dd></div>
             <div><dt>What I built</dt><dd>A calendar of recurring reports tied to international health days and awareness dates, with owners and deadlines.</dd></div>
             <div><dt>What it changed</dt><dd>The reporting year is planned in advance and the same reports come out on time.</dd></div>
           </dl>
+          </div>
         </li>
 
         <li class="project reveal">
-          <h3>Data quality rules between systems and reports</h3>
-          <dl>
+          <figure class="project-figure">
+            <img src="assets/projects/quality-rules.svg" alt="Diagram: a source system, a quality rule, a reconciliation step and a published report in sequence." width="400" height="240" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-body">
+            <h3>Data quality rules between systems and reports</h3>
+            <dl>
             <div><dt>The problem</dt><dd>Numbers in reports could not always be traced back to the system they came from.</dd></div>
             <div><dt>What I built</dt><dd>Checks that reconcile source records against reported figures, with named owners for each correction.</dd></div>
             <div><dt>What it changed</dt><dd>A report is verified before publication, and disagreements are caught by rule rather than by argument.</dd></div>
           </dl>
+          </div>
         </li>
 
         <li class="project reveal">
-          <h3>Learning work in public</h3>
-          <dl>
+          <figure class="project-figure">
+            <img src="assets/projects/learning-in-public.svg" alt="Diagram: a notebook sketch leading to a small chart." width="400" height="240" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-body">
+            <h3>Learning work in public</h3>
+            <dl>
             <div><dt>What it is</dt><dd>Python and Power BI practice: notebooks, Power Query and DAX exercises, and small reporting tools, published as they are cleaned of anything internal.</dd></div>
           </dl>
+          </div>
         </li>
 
       </ol>
