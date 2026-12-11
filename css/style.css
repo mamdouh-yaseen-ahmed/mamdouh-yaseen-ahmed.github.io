@@ -31,6 +31,7 @@
   --green-soft: #17493A;
   --amber: #E9A63A;
   --amber-ink: #B9740E;
+  --amber-label: #8A5306;
   --ink: #12352A;
   --muted: #4F6157;
   --line: #DED3B8;
@@ -170,7 +171,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .kicker {
   font-size: 0.82rem; font-weight: 600;
   letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--amber-ink);
+  color: var(--amber-label);
   margin-bottom: clamp(0.8rem, 1.6vw, 1.2rem);
 }
 h1 {
@@ -248,7 +249,7 @@ h1 .hl { color: var(--amber-ink); }
 .eyebrow {
   font-size: 0.76rem; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--amber-ink);
+  color: var(--amber-label);
   margin-bottom: 0.6rem;
 }
 h2 {
@@ -317,7 +318,7 @@ h2 {
 .role[open] > summary::after { content: "\2013"; }
 .period {
   font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--amber-ink);
+  text-transform: uppercase; color: var(--amber-label);
   grid-column: 1; grid-row: 1;
 }
 .role-title {
@@ -422,7 +423,7 @@ h2 {
 .pcard-dl { display: grid; gap: 0.55rem; padding-top: 0.4rem; }
 .pcard-dl dt {
   font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--amber-ink);
+  text-transform: uppercase; color: var(--amber-label);
   margin-bottom: 0.1rem;
 }
 .pcard-dl dd { margin: 0; font-size: 0.83rem; line-height: 1.55; color: var(--muted); }
@@ -439,7 +440,7 @@ h2 {
   padding: 1.1rem 1.2rem;
 }
 .principles .num {
-  font-size: 1.1rem; font-weight: 700; color: var(--amber);
+  font-size: 1.1rem; font-weight: 700; color: var(--amber-label);
   line-height: 1.2;
 }
 .principles p { font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
@@ -448,7 +449,7 @@ h2 {
 .edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.5rem); }
 .label {
   font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--amber-ink); margin-bottom: 0.5rem;
+  text-transform: uppercase; color: var(--amber-label); margin-bottom: 0.5rem;
 }
 .edu-grid h3 { font-size: 1.05rem; font-weight: 600; color: var(--green); margin-bottom: 0.4rem; }
 .edu-grid p { font-size: 0.92rem; color: var(--muted); }
