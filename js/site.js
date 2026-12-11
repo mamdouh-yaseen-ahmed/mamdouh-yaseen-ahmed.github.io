@@ -51,6 +51,28 @@
     sel.addEventListener('change', function () { applyTheme(sel.value, true); });
   }
 
+  /* portrait parallax: a small offset tied to scroll, quiet and reversible */
+  var art = document.querySelector('.hero-art');
+  if (art && !reduce.matches) {
+    var target = 0, current = 0, ticking = false;
+    var read = function () {
+      var r = art.getBoundingClientRect();
+      var p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      p = Math.min(1, Math.max(0, p));
+      target = (p - 0.5) * -22;
+      if (!ticking) { ticking = true; window.requestAnimationFrame(step); }
+    };
+    var step = function () {
+      current += (target - current) * 0.09;
+      art.style.transform = 'translate3d(0,' + current.toFixed(2) + 'px,0)';
+      if (Math.abs(target - current) > 0.05) { window.requestAnimationFrame(step); }
+      else { ticking = false; }
+    };
+    window.addEventListener('scroll', read, { passive: true });
+    window.addEventListener('resize', read, { passive: true });
+    read();
+  }
+
   var bar = document.querySelector('.topbar');
   if (bar) {
     var onScroll = function () {

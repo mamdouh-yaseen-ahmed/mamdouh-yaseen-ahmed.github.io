@@ -902,3 +902,59 @@ h2 {
   .footer-base { color: #333; border-top-color: #ccc; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- motion: portrait ---------- */
+.hero-ring, .hero-orbit { position: absolute; pointer-events: none; }
+.hero-ring {
+  inset: -3% -3% -3% -3%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+    transparent 0deg 150deg,
+    var(--ring-a) 200deg,
+    var(--ring-b) 240deg,
+    transparent 300deg 360deg);
+  opacity: var(--ring-opacity, 0.5);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1.4px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1.4px));
+}
+.hero-orbit { inset: 8%; border-radius: 50%; }
+.hero-orbit i {
+  position: absolute; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ring-b); opacity: var(--dot-opacity, 0.55);
+}
+.hero-orbit i:nth-child(1) { top: 4%; left: 22%; }
+.hero-orbit i:nth-child(2) { bottom: 8%; right: 10%; width: 5px; height: 5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.has-js .hero-art { will-change: transform; }
+  html.has-js .portrait { animation: portrait-float 11s ease-in-out infinite alternate; }
+  html.has-js .hero-ring { animation: ring-turn 52s linear infinite; }
+  html.has-js .hero-orbit i:nth-child(1) { animation: dot-drift-a 17s ease-in-out infinite alternate; }
+  html.has-js .hero-orbit i:nth-child(2) { animation: dot-drift-b 21s ease-in-out infinite alternate; }
+}
+@keyframes portrait-float {
+  from { transform: translate3d(0, -5px, 0); }
+  to   { transform: translate3d(0, 6px, 0); }
+}
+@keyframes ring-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes dot-drift-a {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(9px, -7px, 0); }
+}
+@keyframes dot-drift-b {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-8px, 6px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring, .hero-orbit { display: none; }
+  .portrait, .hero-art { animation: none !important; transform: none !important; }
+}
+@media print {
+  .hero-ring, .hero-orbit { display: none !important; }
+}
+
+/* motion: per-theme ring and dot colour */
+:root { --ring-a: #0E3B2E; --ring-b: #E9A63A; --ring-opacity: 0.42; --dot-opacity: 0.5; }
+:root[data-theme="midnight"] { --ring-a: #4C8DFF; --ring-b: #A9C6FF; --ring-opacity: 0.5; --dot-opacity: 0.6; }
+:root[data-theme="neon"] { --ring-a: #A855F7; --ring-b: #22D3EE; --ring-opacity: 0.8; --dot-opacity: 0.7; }
+:root[data-theme="glass"] { --ring-a: #6D4AD8; --ring-b: #B9A6F2; --ring-opacity: 0.38; --dot-opacity: 0.45; }
