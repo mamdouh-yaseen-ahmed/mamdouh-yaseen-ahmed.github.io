@@ -536,7 +536,6 @@ h2 {
 }
 
 @media (max-width: 48rem) {
-  .nav a:not(.nav-cta) { display: none; }
   .hero { padding-block: 1.4rem 2rem; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
   .hero-art { width: min(78%, 300px); justify-self: center; order: -1; }
@@ -557,9 +556,21 @@ h2 {
   .footer-cta .btn { width: 100%; }
 }
 
+@media (max-width: 32rem) {
+  .topbar-inner { flex-wrap: wrap; gap: 0.35rem; padding-block: 0.55rem; }
+  .nav {
+    width: 100%; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.3rem 0.6rem;
+  }
+  .nav a { white-space: nowrap; }
+  .nav a:not(.nav-cta) { font-size: 0.76rem; }
+  .nav .nav-cta { padding: 0.5rem 1rem; }
+}
+
 @media (max-width: 26rem) {
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .brand-name { font-size: 0.88rem; }
+  .nav a:not(.nav-cta) { font-size: 0.72rem; }
 }
 
 /* ---------- print ---------- */
