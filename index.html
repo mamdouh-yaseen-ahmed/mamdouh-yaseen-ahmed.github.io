@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* Apply the stored theme before the stylesheet loads, so there is no flash of the wrong theme. */
-(function(){try{var t=localStorage.getItem("my-theme"),ok=document.documentElement.getAttribute("data-themes")||"";if(t&&ok.split(" ").indexOf(t)>-1){document.documentElement.setAttribute("data-theme",t);var M={midnight:["sora-400","sora-600","almarai-400-ar"],neon:["spacegrotesk-400","spacegrotesk-500","plexarabic-400-ar"],glass:["figtree-300","figtree-500","tajawal-300-ar"]},L=M[t]||[];if(t!=="cream"){var c=document.querySelectorAll("link[data-cream-font]");for(var k=0;k<c.length;k++){c[k].parentNode.removeChild(c[k]);}}for(var i=0;i<L.length;i++){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.setAttribute("crossorigin","");l.href="assets/fonts/"+L[i]+".woff2";document.head.appendChild(l);}}}catch(e){}})();
+(function(){try{var t=localStorage.getItem("my-theme"),ok=document.documentElement.getAttribute("data-themes")||"";if(t&&ok.split(" ").indexOf(t)>-1){document.documentElement.setAttribute("data-theme",t);var M={midnight:["sora-400","sora-600","almarai-400-ar"],neon:["spacegrotesk-400","spacegrotesk-500","plexarabic-400-ar"],glass:["figtree-300","figtree-500","tajawal-300-ar"]},L=M[t]||[];if(t!=="cream"){var c=document.querySelectorAll("link[data-cream-font],link[data-cream-portrait]");for(var k=0;k<c.length;k++){c[k].parentNode.removeChild(c[k]);}var P={midnight:"assets/portrait.webp",neon:"assets/portraits/neon-760.webp",glass:"assets/portraits/glass-760.webp"},pi=document.createElement("link");pi.rel="preload";pi.as="image";pi.href=P[t]||"";document.head.appendChild(pi);}for(var i=0;i<L.length;i++){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.setAttribute("crossorigin","");l.href="assets/fonts/"+L[i]+".woff2";document.head.appendChild(l);}}}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mamdouh Yaseen Ahmed · Head of Information Center</title>
@@ -46,6 +46,7 @@
 </script>
 <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin data-cream-font>
 <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin data-cream-font>
+<link rel="preload" as="image" href="assets/portraits/cream-760.webp" imagesrcset="assets/portraits/cream-480.webp 480w, assets/portraits/cream-760.webp 760w" imagesizes="(max-width: 62rem) 231px, 361px" data-cream-portrait>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -97,11 +98,10 @@
         <span class="hero-ring" aria-hidden="true"></span>
         <span class="hero-orbit" aria-hidden="true"><i></i><i></i></span>
         <figure class="portrait">
-          <picture>
-            <source srcset="assets/portrait.webp" type="image/webp">
-            <img src="assets/portrait.jpg" width="1080" height="1350" decoding="async"
-                 alt="Mamdouh Yaseen Ahmed photographed outdoors, wearing glasses and a dark shirt, arms folded.">
-          </picture>
+          <img id="hero-portrait" src="assets/portraits/cream-760.webp"
+               srcset="assets/portraits/cream-480.webp 480w, assets/portraits/cream-760.webp 760w"
+               sizes="(max-width: 62rem) 231px, 361px" width="760" height="760" decoding="async"
+               alt="Mamdouh Yaseen Ahmed, smiling, photographed outdoors at night.">
         </figure>
       </div>
     </div>

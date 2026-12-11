@@ -65,8 +65,39 @@
     Promise.all(jobs).then(go, go);
   }
 
+  /* portrait per theme: swap only after the file is ready, so no blank frame */
+  var PORTRAITS = {
+    cream: { src: 'assets/portraits/cream-760.webp',
+             srcset: 'assets/portraits/cream-480.webp 480w, assets/portraits/cream-760.webp 760w',
+             alt: 'Mamdouh Yaseen Ahmed, smiling, photographed outdoors at night.' },
+    midnight: { src: 'assets/portrait.webp',
+                srcset: '',
+                alt: 'Mamdouh Yaseen Ahmed photographed outdoors, arms folded.' },
+    neon: { src: 'assets/portraits/neon-760.webp',
+            srcset: 'assets/portraits/neon-480.webp 480w, assets/portraits/neon-760.webp 760w',
+            alt: 'Mamdouh Yaseen Ahmed seated on the steps of a conference stage.' },
+    glass: { src: 'assets/portraits/glass-760.webp',
+             srcset: 'assets/portraits/glass-480.webp 480w, assets/portraits/glass-760.webp 760w',
+             alt: 'Mamdouh Yaseen Ahmed smiling in a warm indoor portrait.' }
+  };
+  var portrait = document.getElementById('hero-portrait');
+
+  function setPortrait(name) {
+    var p = PORTRAITS[name] || PORTRAITS.cream;
+    if (!portrait) { return; }
+    if (portrait.getAttribute('src') === p.src) { return; }
+    var pre = new Image();
+    pre.onload = pre.onerror = function () {
+      portrait.setAttribute('srcset', p.srcset);
+      portrait.setAttribute('src', p.src);
+      portrait.setAttribute('alt', p.alt);
+    };
+    pre.src = p.src;
+  }
+
   function paintTheme(name, save) {
     if (allowed.indexOf(name) < 0) { name = 'cream'; }
+    setPortrait(name);
     root.setAttribute('data-theme', name);
     if (metaColor && COLORS[name]) { metaColor.setAttribute('content', COLORS[name]); }
     if (sel && sel.value !== name) { sel.value = name; }
