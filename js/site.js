@@ -6,6 +6,13 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
 
+  /* short stagger: each reveal waits a little longer than the one before it */
+  items.forEach(function (el) {
+    var i = 0, prev = el.previousElementSibling;
+    while (prev) { if (prev.classList.contains('reveal')) { i++; } prev = prev.previousElementSibling; }
+    if (i) { el.style.setProperty('--d', Math.min(i * 70, 350) + 'ms'); }
+  });
+
   function showAll() {
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
