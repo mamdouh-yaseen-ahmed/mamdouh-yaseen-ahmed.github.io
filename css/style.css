@@ -489,6 +489,7 @@ h2 {
 }
 .footer-nav ul { display: grid; gap: 0.5rem; }
 .footer-nav a {
+  display: inline-block; padding-block: 0.42rem;
   font-size: 0.92rem; color: rgba(247, 240, 223, 0.86);
   text-decoration: none;
 }
@@ -501,7 +502,7 @@ h2 {
   border-top: 1px solid rgba(247, 240, 223, 0.18);
   font-size: 0.8rem; color: rgba(247, 240, 223, 0.66);
 }
-.footer-base a { color: inherit; text-decoration: none; }
+.footer-base a { display: inline-block; padding-block: 0.5rem; color: inherit; text-decoration: none; }
 .footer-base a:hover { color: var(--amber); }
 .footer :focus-visible { outline-color: var(--amber); }
 
