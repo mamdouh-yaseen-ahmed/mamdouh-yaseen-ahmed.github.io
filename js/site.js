@@ -29,6 +29,28 @@
     });
   }
 
+  /* theme switcher: cream by default, the visitor's choice persists */
+  var sel = document.querySelector('[data-theme-select]');
+  var metaColor = document.querySelector('meta[name="theme-color"]');
+  var COLORS = { cream: '#F7F0DF', midnight: '#0A1524', neon: '#05060A', glass: '#EDEBF5' };
+  var allowed = (root.getAttribute('data-themes') || 'cream').split(' ');
+
+  function applyTheme(name, save) {
+    if (allowed.indexOf(name) < 0) { name = 'cream'; }
+    root.setAttribute('data-theme', name);
+    if (metaColor && COLORS[name]) { metaColor.setAttribute('content', COLORS[name]); }
+    if (sel && sel.value !== name) { sel.value = name; }
+    if (save) { try { localStorage.setItem('my-theme', name); } catch (e) {} }
+  }
+
+  if (sel) {
+    Array.prototype.forEach.call(sel.options, function (o) {
+      if (allowed.indexOf(o.value) < 0) { o.hidden = true; o.disabled = true; }
+    });
+    applyTheme(root.getAttribute('data-theme') || 'cream', false);
+    sel.addEventListener('change', function () { applyTheme(sel.value, true); });
+  }
+
   var bar = document.querySelector('.topbar');
   if (bar) {
     var onScroll = function () {
