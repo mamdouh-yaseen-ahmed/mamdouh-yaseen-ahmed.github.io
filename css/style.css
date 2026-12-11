@@ -22,6 +22,18 @@
   font-weight: 700; font-style: normal; font-display: swap;
 }
 
+/* theme families: two weights each, latin subsets self-hosted */
+@font-face { font-family: "Sora"; src: url("../assets/fonts/sora-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sora"; src: url("../assets/fonts/sora-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/spacegrotesk-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/spacegrotesk-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../assets/fonts/figtree-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../assets/fonts/figtree-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+/* Arabic companions, arabic subset only */
+@font-face { font-family: "Almarai"; src: url("../assets/fonts/almarai-400-ar.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("../assets/fonts/plexarabic-400-ar.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../assets/fonts/tajawal-300-ar.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+
 :root {
   --cream: #F7F0DF;
   --cream-2: #FCF7EC;
@@ -447,7 +459,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 h1 {
   font-size: clamp(calc(2.9rem * var(--h1-scale)), calc(7.4vw * var(--h1-scale)), calc(5.6rem * var(--h1-scale)));
   font-weight: var(--h1-weight);
-  line-height: 0.94;
+  line-height: var(--h1-lh, 0.94);
   letter-spacing: var(--h1-track);
   color: var(--heading);
 }
@@ -975,3 +987,25 @@ h2 {
 :root[data-theme="midnight"] { --ring-a: #4C8DFF; --ring-b: #A9C6FF; --ring-opacity: 0.5; --dot-opacity: 0.6; }
 :root[data-theme="neon"] { --ring-a: #A855F7; --ring-b: #22D3EE; --ring-opacity: 0.8; --dot-opacity: 0.7; }
 :root[data-theme="glass"] { --ring-a: #6D4AD8; --ring-b: #B9A6F2; --ring-opacity: 0.38; --dot-opacity: 0.45; }
+
+/* type per theme: latin and its Arabic companion travel together */
+:root[data-theme="cream"] {
+  --sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --ar: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", "Traditional Arabic", serif;
+}
+:root[data-theme="midnight"] {
+  --sans: "Sora", "Segoe UI", Roboto, Arial, sans-serif;
+  --ar: "Almarai", "Geeza Pro", "Segoe UI", serif;
+  --h1-scale: 0.9;
+  --h1-track: -0.045em;
+  --h1-lh: 1.04;
+}
+:root[data-theme="neon"] {
+  --sans: "Space Grotesk", "Segoe UI", Roboto, Arial, sans-serif;
+  --ar: "IBM Plex Sans Arabic", "Geeza Pro", "Segoe UI", serif;
+}
+:root[data-theme="glass"] {
+  --sans: "Figtree", "Segoe UI", Roboto, Arial, sans-serif;
+  --ar: "Tajawal", "Geeza Pro", "Segoe UI", serif;
+}
+:root[data-theme="glass"] .ar { font-weight: 300; }

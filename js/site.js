@@ -42,7 +42,30 @@
   var COLORS = { cream: '#F7F0DF', midnight: '#0A1524', neon: '#05060A', glass: '#EDEBF5' };
   var allowed = (root.getAttribute('data-themes') || 'cream').split(' ');
 
+  /* type per theme: fetch the theme's families before switching, so no fallback flashes */
+  var THEME_FONTS = {
+    midnight: { latin: 'Sora', ar: 'Almarai', weights: ['400', '600'] },
+    neon: { latin: 'Space Grotesk', ar: 'IBM Plex Sans Arabic', weights: ['400', '500'] },
+    glass: { latin: 'Figtree', ar: 'Tajawal', weights: ['300', '500'] }
+  };
+
   function applyTheme(name, save) {
+    var f = THEME_FONTS[name];
+    if (!f || !document.fonts || !document.fonts.load || root.getAttribute('data-theme') === name) {
+      paintTheme(name, save);
+      return;
+    }
+    var jobs = f.weights.map(function (w) {
+      return document.fonts.load(w + ' 16px "' + f.latin + '"');
+    });
+    jobs.push(document.fonts.load('400 16px "' + f.ar + '"', '\u0631\u0626\u064a\u0633'));
+    var done = false;
+    var go = function () { if (!done) { done = true; paintTheme(name, save); } };
+    setTimeout(go, 1000);
+    Promise.all(jobs).then(go, go);
+  }
+
+  function paintTheme(name, save) {
     if (allowed.indexOf(name) < 0) { name = 'cream'; }
     root.setAttribute('data-theme', name);
     if (metaColor && COLORS[name]) { metaColor.setAttribute('content', COLORS[name]); }

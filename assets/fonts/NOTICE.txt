@@ -1,0 +1,12 @@
+Fonts used on this site, all under the SIL Open Font License 1.1.
+
+Poppins (Cream theme, latin) - Indian Type Foundry, Jonny Pinhorn
+Sora (Midnight theme, latin) - Jonathan Barnbrook, Julián Moncada
+Space Grotesk (Neon theme, latin) - Florian Karsten
+Figtree (Glass theme, latin) - Erik Kennedy
+Almarai (Midnight theme, arabic) - Boutros Fonts
+IBM Plex Sans Arabic (Neon theme, arabic) - IBM
+Tajawal (Glass theme, arabic) - Boutros Fonts
+
+The Cream theme's Arabic line uses the system Naskh face, not a webfont.
+Each family is shipped at no more than two weights, latin or arabic subset only.

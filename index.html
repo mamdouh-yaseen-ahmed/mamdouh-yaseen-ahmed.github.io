@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* Apply the stored theme before the stylesheet loads, so there is no flash of the wrong theme. */
-(function(){try{var t=localStorage.getItem("my-theme"),ok=document.documentElement.getAttribute("data-themes")||"";if(t&&ok.split(" ").indexOf(t)>-1){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();
+(function(){try{var t=localStorage.getItem("my-theme"),ok=document.documentElement.getAttribute("data-themes")||"";if(t&&ok.split(" ").indexOf(t)>-1){document.documentElement.setAttribute("data-theme",t);var M={midnight:["sora-400","sora-600","almarai-400-ar"],neon:["spacegrotesk-400","spacegrotesk-500","plexarabic-400-ar"],glass:["figtree-300","figtree-500","tajawal-300-ar"]},L=M[t]||[];if(t!=="cream"){var c=document.querySelectorAll("link[data-cream-font]");for(var k=0;k<c.length;k++){c[k].parentNode.removeChild(c[k]);}}for(var i=0;i<L.length;i++){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.setAttribute("crossorigin","");l.href="assets/fonts/"+L[i]+".woff2";document.head.appendChild(l);}}}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mamdouh Yaseen Ahmed · Head of Information Center</title>
@@ -44,8 +44,8 @@
   "knowsAbout": ["data governance", "data quality", "data dictionary", "reporting", "Power BI", "SQL"]
 }
 </script>
-<link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin data-cream-font>
+<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin data-cream-font>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
