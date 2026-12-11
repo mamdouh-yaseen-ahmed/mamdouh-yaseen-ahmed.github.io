@@ -210,6 +210,80 @@
 :root[data-theme="neon"] .btn-ghost:hover { background: rgba(168, 85, 247, 0.16); color: #FFFFFF; }
 :root[data-theme="neon"] .tile { box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22) inset; }
 
+/* Glass: light silver-lavender, translucent rounded cards, soft shadows. */
+:root[data-theme="glass"] {
+  color-scheme: light;
+  --page: #EDEBF5;
+  --body-bg:
+    radial-gradient(58% 42% at 12% 0%, #F8F6FF 0%, rgba(248, 246, 255, 0) 70%),
+    radial-gradient(50% 38% at 92% 16%, #E4DFFB 0%, rgba(228, 223, 251, 0) 70%),
+    radial-gradient(70% 50% at 50% 104%, #E6E2F7 0%, rgba(230, 226, 247, 0) 70%),
+    #EDEBF5;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-alt: rgba(255, 255, 255, 0.4);
+  --surface-invert: rgba(255, 255, 255, 0.68);
+  --surface-invert-deep: rgba(255, 255, 255, 0.85);
+  --on-invert: #241C3B;
+  --on-invert-soft: rgba(36, 28, 59, 0.84);
+  --on-invert-dim: rgba(36, 28, 59, 0.74);
+  --on-invert-ghost: rgba(86, 64, 150, 0.07);
+  --on-invert-ghost-hover: rgba(86, 64, 150, 0.13);
+  --on-invert-line: rgba(60, 40, 110, 0.14);
+  --on-invert-hair: rgba(60, 40, 110, 0.2);
+  --text: #241C3B;
+  --text-muted: #55496F;
+  --heading: #1B1430;
+  --accent: #6D4AD8;
+  --accent-ink: #5B3FB0;
+  --accent-label: #55389F;
+  --on-accent: #FFFFFF;
+  --card-line: rgba(60, 40, 110, 0.13);
+  --focus: #4B2FA8;
+  --focus-invert: #4B2FA8;
+  --tile-bg: rgba(255, 255, 255, 0.75);
+  --tile-fg: #241C3B;
+  --header-bg: rgba(244, 242, 252, 0.72);
+  --header-shadow: 0 10px 30px -24px rgba(60, 40, 110, 0.5);
+  --hero-bg: radial-gradient(52% 64% at 82% 6%, rgba(163, 143, 255, 0.38), rgba(163, 143, 255, 0) 72%);
+  --hero-disc-bg: #D9D2FB;
+  --portrait-bg: #E4DFF7;
+  --portrait-glow: 0 26px 60px -32px rgba(90, 60, 170, 0.5);
+  --card-shadow: 0 18px 40px -30px rgba(70, 45, 140, 0.45);
+  --panel-shadow: 0 26px 60px -34px rgba(70, 45, 140, 0.45);
+  --blur: blur(16px);
+  --btn-radius: 14px;
+  --radius-card: 24px;
+  --radius-tile: 18px;
+  --radius-panel: 26px;
+  --radius-field: 14px;
+  --h1-weight: 600;
+  --h1-track: -0.03em;
+  --scheme: light;
+  --swatch: #6D4AD8;
+}
+:root[data-theme="glass"] .skill,
+:root[data-theme="glass"] .role,
+:root[data-theme="glass"] .pcard,
+:root[data-theme="glass"] .principles li,
+:root[data-theme="glass"] .band-card {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+:root[data-theme="glass"] .band-card { border: 1px solid rgba(255, 255, 255, 0.75); }
+:root[data-theme="glass"] .theme-select { background-color: rgba(255, 255, 255, 0.8); }
+:root[data-theme="glass"] .hero-disc { opacity: 0.55; filter: blur(6px); }
+:root[data-theme="glass"] .btn-primary,
+:root[data-theme="glass"] .nav .nav-cta,
+:root[data-theme="glass"] .btn-amber {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+  box-shadow: 0 14px 30px -18px rgba(109, 74, 216, 0.8);
+}
+:root[data-theme="glass"] .btn-primary:hover,
+:root[data-theme="glass"] .nav .nav-cta:hover { background: #5B3FB0; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
