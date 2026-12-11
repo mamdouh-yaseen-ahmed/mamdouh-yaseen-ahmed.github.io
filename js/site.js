@@ -80,6 +80,55 @@
     read();
   }
 
+  /* project diagrams: draw the strokes once on first entry, then fade the nodes */
+  var diagrams = Array.prototype.slice.call(document.querySelectorAll('svg.diagram'));
+  var GEO = 'line,path,polyline,polygon,rect,circle,ellipse';
+
+  function arm(svg) {
+    var shapes = Array.prototype.slice.call(svg.querySelectorAll(GEO));
+    var strokes = [], fills = [];
+    shapes.forEach(function (el) {
+      if (typeof el.getTotalLength !== 'function') { return; }
+      var cs = window.getComputedStyle(el);
+      var sw = parseFloat(cs.strokeWidth) || 0;
+      if (cs.stroke !== 'none' && sw > 0 && cs.fill === 'none') {
+        var L = 0;
+        try { L = el.getTotalLength(); } catch (e) { L = 0; }
+        if (L > 0.5) {
+          el.style.strokeDasharray = L.toFixed(1) + ' ' + (L + 2).toFixed(1);
+          el.style.strokeDashoffset = L.toFixed(1);
+          strokes.push(el);
+        }
+      } else if (cs.fill !== 'none' && cs.fill !== 'rgba(0, 0, 0, 0)') {
+        el.style.opacity = '0';
+        fills.push(el);
+      }
+    });
+    svg.__draw = function () {
+      strokes.forEach(function (el, i) {
+        el.style.transition = 'stroke-dashoffset 780ms cubic-bezier(0.4,0.1,0.2,1) ' + Math.min(i * 32, 700) + 'ms';
+        el.style.strokeDashoffset = '0';
+      });
+      fills.forEach(function (el, i) {
+        el.style.transition = 'opacity 620ms ease ' + (420 + Math.min(i * 55, 620)) + 'ms';
+        el.style.opacity = '1';
+      });
+    };
+  }
+
+  if (diagrams.length && 'IntersectionObserver' in window && !reduce.matches) {
+    var dio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (!e.target.__armed) { arm(e.target); e.target.__armed = true; }
+          e.target.__draw();
+          dio.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    diagrams.forEach(function (svg) { dio.observe(svg); });
+  }
+
   var bar = document.querySelector('.topbar');
   if (bar) {
     var onScroll = function () {

@@ -701,7 +701,8 @@ h2 {
   overflow: hidden;
 }
 .pcard-media { background: var(--surface-alt); padding: clamp(0.8rem, 1.6vw, 1.1rem); }
-.pcard-media img { display: block; width: 100%; }
+.pcard-media img, .pcard-media svg.diagram { display: block; width: 100%; height: auto; }
+.pcard-media svg.diagram [stroke]:not([fill="none"]) { }
 .pcard-body { padding: clamp(1rem, 1.8vw, 1.3rem); display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
 .pcard h3 { font-size: 1.02rem; font-weight: 600; color: var(--heading); line-height: 1.3; }
 .pcard-sum { font-size: 0.9rem; color: var(--text); }
