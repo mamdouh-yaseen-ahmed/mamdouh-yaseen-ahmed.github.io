@@ -333,6 +333,9 @@ h2 {
 .role-body p, .role-body li { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 .role-body ul { display: grid; gap: 0.4rem; }
 .role-body p + p { margin-top: 0.6rem; }
+.role-body .sub-role { margin-top: 1.1rem; color: var(--ink); }
+.role-body .sub-role span { color: var(--muted); font-weight: 400; }
+.role-body .sub-role + ul { margin-top: 0.4rem; }
 .role > summary:hover .role-title { color: var(--amber-ink); }
 .mini-table { border-collapse: collapse; font-size: 0.86rem; width: 100%; }
 .mini-table th, .mini-table td {
