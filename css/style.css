@@ -61,12 +61,12 @@
   --surface-invert: #0E3B2E;
   --surface-invert-deep: #082A20;
   --on-invert: #F7F0DF;
-  --on-invert-soft: var(--on-invert-soft);
-  --on-invert-dim: var(--on-invert-dim);
-  --on-invert-ghost: var(--on-invert-ghost);
-  --on-invert-ghost-hover: var(--on-invert-ghost-hover);
-  --on-invert-line: var(--on-invert-line);
-  --on-invert-hair: var(--on-invert-hair);
+  --on-invert-soft: rgba(247, 240, 223, 0.86);
+  --on-invert-dim: rgba(247, 240, 223, 0.76);
+  --on-invert-ghost: rgba(247, 240, 223, 0.08);
+  --on-invert-ghost-hover: rgba(247, 240, 223, 0.16);
+  --on-invert-line: rgba(247, 240, 223, 0.16);
+  --on-invert-hair: rgba(247, 240, 223, 0.3);
   --text: #12352A;
   --text-muted: #4F6157;
   --heading: #0E3B2E;

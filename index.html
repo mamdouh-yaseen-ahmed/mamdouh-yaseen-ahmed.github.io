@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* Apply the stored theme before the stylesheet loads, so there is no flash of the wrong theme. */
-(function(){try{var t=localStorage.getItem("my-theme"),ok=document.documentElement.getAttribute("data-themes")||"";if(t&&ok.split(" ").indexOf(t)>-1){document.documentElement.setAttribute("data-theme",t);var M={midnight:["sora-400","sora-600","almarai-400-ar"],neon:["spacegrotesk-400","spacegrotesk-500","plexarabic-400-ar"],glass:["figtree-300","figtree-500","tajawal-300-ar"]},L=M[t]||[];if(t!=="cream"){var c=document.querySelectorAll("link[data-cream-font]");for(var k=0;k<c.length;k++){c[k].parentNode.removeChild(c[k]);}}for(var i=0;i<L.length;i++){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.setAttribute("crossorigin","");l.href="assets/fonts/"+L[i]+".woff2";document.head.appendChild(l);}}}catch(e){}})();
+(function(){try{var t=localStorage.getItem("my-theme"),ok=document.documentElement.getAttribute("data-themes")||"";if(t&&ok.split(" ").indexOf(t)>-1){document.documentElement.setAttribute("data-theme",t);}else{t="cream";}var M={cream:["poppins-400","poppins-700"],midnight:["sora-400","sora-600","almarai-400-ar"],neon:["spacegrotesk-400","spacegrotesk-500","plexarabic-400-ar"],glass:["figtree-300","figtree-500","tajawal-300-ar"]},L=M[t]||M.cream;for(var i=0;i<L.length;i++){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.setAttribute("crossorigin","");l.href="assets/fonts/"+L[i]+".woff2";document.head.appendChild(l);}}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mamdouh Yaseen Ahmed · Head of Information Center</title>
@@ -44,10 +44,8 @@
   "knowsAbout": ["data governance", "data quality", "data dictionary", "reporting", "Power BI", "SQL"]
 }
 </script>
-<link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin data-cream-font>
-<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin data-cream-font>
 <script>(function(){var d=document.documentElement,th=d.getAttribute("data-theme")||"cream",P={cream:"assets/portraits/cream-760.webp",midnight:"assets/portrait.webp",neon:"assets/portraits/neon-760.webp",glass:"assets/portraits/glass-760.webp"},S={cream:"assets/portraits/cream-480.webp 480w, assets/portraits/cream-760.webp 760w"},l=document.createElement("link");l.rel="preload";l.as="image";l.href=P[th]||P.cream;if(S[th]){l.setAttribute("imagesrcset",S[th]);l.setAttribute("imagesizes","(max-width: 62rem) 231px, 361px");}document.head.appendChild(l);})();</script>
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -98,7 +96,7 @@
         <span class="hero-ring" aria-hidden="true"></span>
         <span class="hero-orbit" aria-hidden="true"><i></i><i></i></span>
         <figure class="portrait">
-          <img id="hero-portrait" sizes="(max-width: 62rem) 231px, 361px" width="760" height="760" decoding="async"
+          <img id="hero-portrait" src="assets/portraits/cream-760.webp" srcset="assets/portraits/cream-480.webp 480w, assets/portraits/cream-760.webp 760w" sizes="(max-width: 62rem) 231px, 361px" width="760" height="760" decoding="async" fetchpriority="high"
                alt="Mamdouh Yaseen Ahmed, smiling, photographed outdoors at night.">
           <noscript><img src="assets/portraits/cream-760.webp" width="760" height="760"
                alt="Mamdouh Yaseen Ahmed, smiling, photographed outdoors at night."></noscript>
