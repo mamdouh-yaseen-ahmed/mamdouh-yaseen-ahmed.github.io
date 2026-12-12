@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data governance for case data · Mamdouh Yaseen Ahmed</title>
+<meta name="description" content="How case data at a humanitarian foundation in Egypt was governed: one code per person, definitions with named owners, duplicate control, and a calendar the month can be planned around.">
+<meta name="author" content="Mamdouh Yaseen Ahmed">
+<link rel="canonical" href="https://mamdouh-yaseen-ahmed.github.io/governance/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mamdouh Yaseen Ahmed">
+<meta property="og:title" content="Data governance for case data">
+<meta property="og:description" content="One code per person, definitions with named owners, duplicate control, and a calendar the month can be planned around.">
+<meta property="og:url" content="https://mamdouh-yaseen-ahmed.github.io/governance/">
+<meta property="og:image" content="https://mamdouh-yaseen-ahmed.github.io/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data governance for case data, by Mamdouh Yaseen Ahmed">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data governance for case data">
+<meta name="twitter:description" content="One code per person, definitions with named owners, duplicate control, and a calendar the month can be planned around.">
+<meta name="twitter:image" content="https://mamdouh-yaseen-ahmed.github.io/assets/og-card.png">
+<meta name="theme-color" content="#0E3B2E">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v=10">
+<style>
+  .doc-top { border-bottom: 1px solid var(--card-line); background: var(--surface); }
+  .doc-top .wrap { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: baseline; justify-content: space-between; padding-block: 0.9rem; }
+  .doc-top a { color: var(--heading); font-weight: 600; text-decoration: none; }
+  .doc-top a:hover { color: var(--accent-ink); }
+  .doc-top span { font-size: 0.86rem; color: var(--text-muted); letter-spacing: 0.04em; }
+  .doc { padding-block: clamp(1.8rem, 5vw, 3.4rem) clamp(2rem, 5vw, 3.6rem); }
+  .doc h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.06; letter-spacing: -0.02em; margin-bottom: 1.4rem; max-width: 22ch; }
+  .doc .prose { max-width: 66ch; }
+  .doc .prose p { font-size: clamp(1rem, 1.15vw, 1.06rem); line-height: 1.72; color: var(--text); }
+  .doc .prose p + p { margin-top: 1rem; }
+  .doc .prose h2 {
+    font-size: clamp(1.12rem, 1.7vw, 1.32rem); font-weight: 600;
+    color: var(--heading); letter-spacing: -0.01em;
+    margin-top: 2.2rem; margin-bottom: 0.7rem;
+  }
+  .doc .prose h2:first-of-type { margin-top: 1.9rem; }
+  .doc-foot { border-top: 1px solid var(--card-line); padding-block: 1.4rem 2.2rem; }
+  .doc-foot .wrap { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; justify-content: space-between; font-size: 0.86rem; color: var(--text-muted); }
+  .doc-foot a { color: var(--accent-ink); }
+  @media (max-width: 48rem) {
+    .doc .prose p { line-height: 1.68; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="doc-top">
+  <div class="wrap">
+    <a href="../">Mamdouh Yaseen Ahmed</a>
+    <span>Data governance · Mersal Foundation</span>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap">
+    <p class="eyebrow">Evidence · Data governance</p>
+    <h1>Data governance for case data</h1>
+    <div class="prose">
+      <p>I head the information center at a humanitarian foundation in Egypt. Case data sat in separate Excel files, one per case stage. Each department counted its own way, the same person could exist twice under two codes, and no one could say which figure was right. This is the framework I built.</p>
+
+      <h2>One person, one code</h2>
+      <p>The individual code is the hinge. The information center issues it at registration, after the national ID has been checked against the ID document and searched against existing records. Services, decisions and medical approvals attach to a person rather than a file, and someone arriving from another agency's register keeps that code beside ours. Services could finally be counted per person, and every department could report on one key.</p>
+
+      <h2>Definitions with named owners</h2>
+      <p>Every service definition states what counts as one unit, the cost basis, the month it counts in, the primary source, and who owns the variance. That last field changed how disagreements end. Before, a dispute was settled by follow-up between the center and the department, with no one accountable. Now the department that executes the service owns the cost, the log and the variance. Fixed prices are set by the department with Contracts or Purchasing and move only at contracts review.</p>
+
+      <h2>How a definition changes</h2>
+      <p>A change starts with the executing department and is settled at the center. It is then written into the rules file, the detailed table and the review template in the same pass, so the three never drift apart. Each line carries a review status, and the review sheet is signed. Anything unconfirmed is marked as such, not filled with an estimate.</p>
+
+      <h2>Duplicates</h2>
+      <p>Duplicates were found by hand, case by case. With one code per person they surface at the monthly consolidation and are traced in a single query. Which code survives is confirmed with Research and the decisions committee. Completed services stay where they were issued; a running service moves to the primary code with its full record from decision date to transfer.</p>
+
+      <h2>A calendar the month can be planned around</h2>
+      <p>Departments submit by the fifth day of the following month. The month closes on the tenth and the figures go to senior management. A late entry enters the next month flagged as late, and a delivered figure is never edited. Execution is confirmed against the record every two months, corrections are reviewed with departments every three, and Quality checks an independent sample of the center's data monthly.</p>
+
+      <h2>What it holds</h2>
+      <p>170,000 cases and 1.5 million case-service records on consistent keys, 120 definitions with named owners, 28 services each with one counting rule, and ten departments reporting into one monthly cycle.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="doc-foot">
+  <div class="wrap">
+    <span>Mamdouh Yaseen Ahmed · Head of the Information Center Department, Mersal Foundation</span>
+    <span><a href="../">Back to the site</a> · <a href="mailto:Mamdouhyasin20@gmail.com">Mamdouhyasin20@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

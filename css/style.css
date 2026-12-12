@@ -1071,3 +1071,13 @@ h2 {
 /* certifications: keep air above the list for one more entry later */
 .certs { padding-top: 0.5rem; }
 .certs-line { line-height: 1.5; }
+
+/* project cards: link to the detail page */
+.pcard-more { margin-top: 0.7rem; }
+.pcard-more a {
+  font-size: 0.88rem; font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: underline; text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.pcard-more a:hover { color: var(--heading); }
