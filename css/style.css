@@ -727,6 +727,13 @@ h2 {
   margin-bottom: 0.1rem;
 }
 .pcard-dl dd { margin: 0; font-size: 0.83rem; line-height: 1.55; color: var(--text-muted); }
+.pcard-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; padding-top: 0.5rem; margin-top: auto; }
+.pcard-links a {
+  font-size: 0.83rem; font-weight: 500; color: var(--heading);
+  text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px;
+}
+.pcard-links a:hover { border-bottom-color: currentColor; opacity: 0.75; }
+.pcard-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* ---------- principles + education ---------- */
 
