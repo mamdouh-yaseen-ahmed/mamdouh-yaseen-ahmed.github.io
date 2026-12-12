@@ -181,7 +181,8 @@
   --focus-invert: #22D3EE;
   --tile-bg: #12162A;
   --tile-fg: #EDF1FF;
-  --header-bg: rgba(5, 6, 10, 0.86);
+  --header-bg: rgba(5, 6, 10, 0.96);
+  --blur: blur(10px);
   --header-shadow: 0 8px 30px -20px rgba(168, 85, 247, 0.6);
   --hero-bg:
     radial-gradient(58% 62% at 84% 20%, rgba(168, 85, 247, 0.3), transparent 72%),
@@ -1081,3 +1082,15 @@ h2 {
   text-decoration-thickness: 1px;
 }
 .pcard-more a:hover { color: var(--heading); }
+
+/* nav: the section in view */
+.nav a[aria-current="true"] { color: var(--heading); font-weight: 600; border-bottom-color: var(--accent); }
+.nav .nav-cta[aria-current="true"] {
+  color: var(--on-invert);
+  border-bottom: 0;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px var(--surface);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav a { transition: color 0.18s ease, border-bottom-color 0.18s ease; }
+  .nav .nav-cta { transition: background-color 0.18s ease, box-shadow 0.18s ease; }
+}
