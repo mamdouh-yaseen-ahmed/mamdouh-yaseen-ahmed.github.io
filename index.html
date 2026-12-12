@@ -90,7 +90,7 @@
         <p class="hero-lead reveal">I run the information center at Mersal Foundation, a healthcare charity: how the foundation's data is defined, governed, measured and reported, and the analysis behind decisions on services and their cost.</p>
         <div class="hero-actions reveal">
           <a class="btn btn-primary" href="#contact">Get in touch</a>
-          <a class="btn btn-ghost" href="cv/Mamdouh_Yaseen_CV.pdf?v=2">Download CV</a>
+          <a class="btn btn-ghost" href="cv/Mamdouh_Yaseen_CV.pdf?v=3">Download CV</a>
         </div>
       </div>
       <div class="hero-art reveal">
@@ -138,7 +138,7 @@
               </a>
             </li>
             <li>
-              <a href="cv/Mamdouh_Yaseen_CV.pdf?v=2">
+              <a href="cv/Mamdouh_Yaseen_CV.pdf?v=3">
                 <span class="ico" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
                 </span>
@@ -444,7 +444,7 @@
             <p class="pcard-sum">Reports from different departments can be compared on one set of definitions.</p>
             <dl class="pcard-dl">
               <div><dt>The problem</dt><dd>Departments used the same terms with different definitions and counting methods, so their reports disagreed.</dd></div>
-              <div><dt>What I built</dt><dd>A dictionary of about 120 definitions, with owners, calculation logic and classification, and a governance route for changing any of them.</dd></div>
+              <div><dt>What I built</dt><dd>A dictionary of 120 definitions, with owners, calculation logic and classification, and a governance route for changing any of them.</dd></div>
             </dl>
           </div>
         </li>
@@ -491,10 +491,56 @@
           </div>
           <div class="pcard-body">
             <h3>Case data integration across a decade of records</h3>
-            <p class="pcard-sum">Analysis can run across the whole history instead of one year at a time.</p>
+            <p class="pcard-sum">Ten departments now report into it every month.</p>
             <dl class="pcard-dl">
               <div><dt>The problem</dt><dd>Years of case-stage records sat in separate files with no common structure.</dd></div>
-              <div><dt>What I built</dt><dd>One linked structure for the historical records, about 170,000 cases and roughly a million case-service records, with consistent keys and stages, able to carry reporting and analysis.</dd></div>
+              <div><dt>What I built</dt><dd>170,000 cases and 1.5 million case-service records linked into one structure with consistent keys and stages.</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="pcard reveal">
+          <div class="pcard-media">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" class="diagram" role="img" aria-label="Diagram: a grid of case records, two carrying the same individual code, joined by one query line." preserveAspectRatio="xMidYMid meet">
+  <g fill="#FFFFFF" stroke="#C9BFA6" stroke-width="1">
+    <rect x="30" y="40" width="66" height="40" rx="2"/>
+    <rect x="106" y="40" width="66" height="40" rx="2"/>
+    <rect x="182" y="40" width="66" height="40" rx="2"/>
+    <rect x="258" y="40" width="66" height="40" rx="2"/>
+    <rect x="30" y="96" width="66" height="40" rx="2"/>
+    <rect x="182" y="96" width="66" height="40" rx="2"/>
+    <rect x="258" y="96" width="66" height="40" rx="2"/>
+  </g>
+  <rect x="106" y="96" width="66" height="40" rx="2" fill="#F6E7C8" stroke="#0E3B2E" stroke-width="1.2"/>
+  <g stroke="#DCD2B9" stroke-width="1" stroke-linecap="round">
+    <line x1="40" y1="54" x2="84" y2="54"/><line x1="40" y1="66" x2="72" y2="66"/>
+    <line x1="116" y1="54" x2="160" y2="54"/><line x1="116" y1="66" x2="148" y2="66"/>
+    <line x1="192" y1="54" x2="236" y2="54"/><line x1="192" y1="66" x2="224" y2="66"/>
+    <line x1="268" y1="54" x2="312" y2="54"/><line x1="268" y1="66" x2="300" y2="66"/>
+    <line x1="40" y1="110" x2="84" y2="110"/><line x1="40" y1="122" x2="72" y2="122"/>
+    <line x1="192" y1="110" x2="236" y2="110"/><line x1="192" y1="122" x2="224" y2="122"/>
+    <line x1="268" y1="110" x2="312" y2="110"/><line x1="268" y1="122" x2="300" y2="122"/>
+    <line x1="116" y1="110" x2="160" y2="110"/><line x1="116" y1="122" x2="148" y2="122"/>
+  </g>
+  <g fill="#0E3B2E">
+    <circle cx="139" cy="40" r="3"/><circle cx="139" cy="96" r="3"/>
+  </g>
+  <path d="M139 40 C139 20, 300 20, 300 150" fill="none" stroke="#0E3B2E" stroke-width="1.2"/>
+  <path d="M139 136 C139 160, 300 160, 300 150" fill="none" stroke="#0E3B2E" stroke-width="1.2"/>
+  <rect x="266" y="166" width="96" height="34" rx="2" fill="#FFFFFF" stroke="#0E3B2E" stroke-width="1"/>
+  <g stroke="#DCD2B9" stroke-width="1" stroke-linecap="round">
+    <line x1="278" y1="179" x2="350" y2="179"/>
+    <line x1="278" y1="189" x2="332" y2="189"/>
+  </g>
+</svg>
+
+          </div>
+          <div class="pcard-body">
+            <h3>Data quality and duplicate control</h3>
+            <p class="pcard-sum">A duplicate is traced in one query instead of a manual sweep.</p>
+            <dl class="pcard-dl">
+              <div><dt>The problem</dt><dd>Duplicates used to be found by hand, case by case.</dd></div>
+              <div><dt>What I built</dt><dd>The work now runs on unified templates and a single individual code per case, so a duplicate is traced in one query instead of a manual sweep.</dd></div>
             </dl>
           </div>
         </li>
@@ -534,7 +580,7 @@
             <p class="pcard-sum">Cost can be compared, planned and reported on a stated basis.</p>
             <dl class="pcard-dl">
               <div><dt>The problem</dt><dd>Service cost was not structured, so comparison and planning rested on estimates.</dd></div>
-              <div><dt>What I built</dt><dd>A model of cost components for about 30 services, defined once and updated from source data.</dd></div>
+              <div><dt>What I built</dt><dd>A model of cost components for 30 services, defined once and updated from source data.</dd></div>
             </dl>
           </div>
         </li>
@@ -738,7 +784,7 @@
         <li><a href="https://www.linkedin.com/in/mamdouh-yasin-bb9b1b168" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4L11.5 6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4L12.5 18"/></svg>
         </a></li>
-        <li><a href="cv/Mamdouh_Yaseen_CV.pdf?v=2" aria-label="CV, PDF">
+        <li><a href="cv/Mamdouh_Yaseen_CV.pdf?v=3" aria-label="CV, PDF">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
         </a></li>
       </ul>
