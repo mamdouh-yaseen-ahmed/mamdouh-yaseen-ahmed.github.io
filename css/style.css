@@ -861,8 +861,16 @@ h2 {
 
 @media (max-width: 48rem) {
   .hero { padding-block: 1.4rem 2rem; }
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
-  .hero-art { width: min(78%, 300px); justify-self: center; order: -1; }
+  .hero-inner { display: flex; flex-direction: column; gap: 0.9rem; }
+  .hero-copy { display: contents; }
+  .kicker { order: 1; margin-bottom: 0; }
+  .hero h1 { order: 2; }
+  .hero-role { order: 3; margin-top: 0; }
+  .ar { order: 4; margin-top: 0; }
+  .hero-art { order: 5; width: min(64%, 240px); align-self: center; margin-block: 0.5rem; }
+  .hero-meta { order: 6; margin-top: 0; }
+  .hero-lead { order: 7; margin-top: 0; }
+  .hero-actions { order: 8; margin-top: 0.4rem; }
   .hero-role { max-width: none; }
   .hero-actions .btn { flex: 1 1 auto; }
   .skills { grid-template-columns: minmax(0, 1fr); }
