@@ -1057,3 +1057,17 @@ h2 {
 
 /* experience: breathing room between a lead line and its list */
 .role-body p + ul { margin-top: 0.5rem; }
+
+/* midnight: give the filled button enough surface to read against the dark hero */
+:root[data-theme="midnight"] .btn-primary {
+  background-image: linear-gradient(118deg, #4C8DFF, #6FA8FF);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+:root[data-theme="midnight"] .btn-primary:hover {
+  background-image: linear-gradient(118deg, #6FA8FF, #8FB8FF);
+}
+
+/* certifications: keep air above the list for one more entry later */
+.certs { padding-top: 0.5rem; }
+.certs-line { line-height: 1.5; }
