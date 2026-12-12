@@ -1032,3 +1032,20 @@ h2 {
 .cb-val { fill: var(--text); font-size: 11px; font-weight: 600; }
 .cb-lab { fill: var(--text-muted); font-size: 10px; }
 .sec-lead { max-width: 58ch; margin: -0.6rem 0 clamp(1.4rem, 2.4vw, 2rem); font-size: 0.98rem; line-height: 1.6; color: var(--text-muted); }
+
+/* skills: grouped name lists */
+.skill ul.names { display: block; }
+.skill ul.names li {
+  display: inline; padding-left: 0;
+  font-size: 0.9rem; line-height: 1.75; color: var(--text);
+}
+.skill ul.names li::before { content: none; display: none; }
+.skill ul.names li + li::before {
+  content: "·"; display: inline; position: static;
+  width: auto; height: auto; top: auto; left: auto;
+  background: none; border-radius: 0;
+  color: var(--accent); margin: 0 0.45rem;
+}
+
+/* experience: breathing room between a lead line and its list */
+.role-body p + ul { margin-top: 0.5rem; }
